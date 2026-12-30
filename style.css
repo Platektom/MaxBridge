@@ -402,3 +402,35 @@ textarea {
         grid-template-columns: 1fr;
     }
 }
+
+/* =====================================
+   MAXBRIDGE - IKONA W STOPCE
+   ===================================== */
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Ikona obok informacji o prawach autorskich */
+
+.footer-copyright {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-copyright .footer-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
