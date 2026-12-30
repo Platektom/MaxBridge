@@ -435,6 +435,7 @@
         <a href="punktacja.html">Punktacja</a>
         <a href="o-programie.html">O programie</a>
         <a href="licytacja.html" aria-current="page">Licytacja</a>
+        <a href="linki.html">Przydatne linki</a>
         <a href="kontakt.html">Kontakt</a>
       </nav>
     </div>
@@ -483,17 +484,17 @@
     const color = s => s.replace(/[♥♦]/g, m => '<span class="r">' + m + '</span>');
     const seat = i => (num - 1 + i) % 4;
     const isBid = b => b !== 'pas' && b !== 'X' && b !== 'XX';
-    const can = x => {let i = bids.length - 1; while (i >= 0 && bids[i] === 'pas') i--; return i >= 0 && (bids.length - i) % 2 === 1 && (x === 'X' ? isBid(bids[i]) : bids[i] === 'X')};
+    const can = x => { let i = bids.length - 1; while (i >= 0 && bids[i] === 'pas') i--; return i >= 0 && (bids.length - i) % 2 === 1 && (x === 'X' ? isBid(bids[i]) : bids[i] === 'X') };
     const last = () => bids.filter(isBid).pop();
     const rank = b => b ? (+b[0] - 1) * 5 + STRAINS.indexOf(b.slice(1)) : -1;
     const hcp = h => h.reduce((t, c) => t + Math.max(0, 4 - c % 13), 0);
     const suit = (h, s) => h.filter(c => Math.floor(c / 13) === 3 - s); // s: 0♣ 1♦ 2♥ 3♠
     const lens = h => [0, 1, 2, 3].map(s => suit(h, s).length);
-    const stop = (h, s) => {const r = suit(h, s).map(c => c % 13), n = r.length; return r.includes(0) || (r.includes(1) && n > 1) || (r.includes(2) && n > 2)};
+    const stop = (h, s) => { const r = suit(h, s).map(c => c % 13), n = r.length; return r.includes(0) || (r.includes(1) && n > 1) || (r.includes(2) && n > 2) };
 
     function deal() {
       const d = [...Array(52).keys()];
-      for (let i = 51; i > 0; i--) {const j = Math.floor(Math.random() * (i + 1));[d[i], d[j]] = [d[j], d[i]]}
+      for (let i = 51; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[d[i], d[j]] = [d[j], d[i]] }
       hands = [0, 1, 2, 3].map(i => d.slice(i * 13, i * 13 + 13).sort((a, b) => a - b));
       bids = []; num++; done = false; render();
     }
@@ -503,19 +504,19 @@
       const p = seat(bids.length), h = hands[p], pc = hcp(h), len = lens(h);
       const bal = Math.min(...len) >= 2 && len.filter(n => n === 2).length < 2 && len[2] < 5 && len[3] < 5;
       const long = len.lastIndexOf(Math.max(...len));
-      const calls = bids.map((b, i) => ({b, p: seat(i)})).filter(x => isBid(x.b));
+      const calls = bids.map((b, i) => ({ b, p: seat(i) })).filter(x => isBid(x.b));
       const mine = calls.filter(x => x.p === p).map(x => x.b);
       const par = calls.filter(x => x.p === (p + 2) % 4).map(x => x.b);
       const opp = calls.filter(x => x.p % 2 !== p % 2).map(x => x.b);
       const ok = b => rank(b) > rank(last()) ? b : 'pas';
-      const up = s => {for (let l = 1; l <= 7; l++) {const b = l + STRAINS[s]; if (ok(b) === b) return b} return 'pas'};
+      const up = s => { for (let l = 1; l <= 7; l++) { const b = l + STRAINS[s]; if (ok(b) === b) return b } return 'pas' };
       const str = b => STRAINS.indexOf(b.slice(1));
 
-      const sv = slam({pc, len, h, calls, mine, par, opp, ok, up, str, p});
+      const sv = slam({ pc, len, h, calls, mine, par, opp, ok, up, str, p });
       if (sv) return sv;
-      const dv = dbl({p, pc, len, h, calls, mine, par, opp, ok, up, str});
+      const dv = dbl({ p, pc, len, h, calls, mine, par, opp, ok, up, str });
       if (dv) return dv;
-      const cv = conv({p, pc, len, h, calls, mine, par, opp, ok, up});
+      const cv = conv({ p, pc, len, h, calls, mine, par, opp, ok, up });
       if (cv) return cv;
       if (!calls.length) { // otwarcie
         if (pc >= 6 && pc <= 11) {
@@ -565,7 +566,7 @@
       if (iOpened && mine.length === 1 && par.length === 1) { // druga odzywka otwierającego
         if (mine[0] === '1BA' && first === '2♣') return ok(len[2] >= 4 ? '2♥' : len[3] >= 4 ? '2♠' : '2♦');
         if (mine[0] === '1♣') {
-          if (first === '1♦' && pc < 18) {const m = len[3] > len[2] ? 3 : 2; return pc >= 15 && len[0] >= 5 ? up(0) : up(m)}
+          if (first === '1♦' && pc < 18) { const m = len[3] > len[2] ? 3 : 2; return pc >= 15 && len[0] >= 5 ? up(0) : up(m) }
           if ((first === '1♥' || first === '1♠') && len[ps] >= 4) return ok((pc >= 18 ? 4 : pc >= 15 ? 3 : 2) + STRAINS[ps]);
           if (pc >= 18) return bal ? ok('2BA') : up(long);
           if (len[3] >= 4 && up(3) === '1♠') return '1♠';
@@ -575,8 +576,8 @@
       // dalsze okrążenia: szacunek siły partnera z jego pierwszej odzywki
       let pp;
       if (!opened) pp = first === '1BA' ? 16 : +first[0] >= 3 ? 8 : 11;
-      else if (!iOpened) pp = {'1♣': 13, '1BA': 16, '2♣': 12, '2♥': 8, '2♠': 8}[first] || 13;
-      else pp = {'1♦': mine[0] === '1♣' ? 4 : 8, '1BA': 9, '2BA': 11, '3BA': 13}[first] || (first[0] === '1' ? 8 : 10);
+      else if (!iOpened) pp = { '1♣': 13, '1BA': 16, '2♣': 12, '2♥': 8, '2♠': 8 }[first] || 13;
+      else pp = { '1♦': mine[0] === '1♣' ? 4 : 8, '1BA': 9, '2BA': 11, '3BA': 13 }[first] || (first[0] === '1' ? 8 : 10);
       const total = pc + pp;
       const shown = /^1[♥♠]/.test(first) && (!iOpened || !opened) ? 5 : 4;
       const fit = ps < 4 && len[ps] + shown >= 8 && !(mine[0] === '1♣' && par[0] === '1♦' && par.length === 1) && !(first === '1♣' && ps === 0);
@@ -591,11 +592,11 @@
     }
 
     // Splinter, cue bidy i Blackwood 0314
-    function slam({pc, len, h, calls, par, mine, opp, ok, up, str, p}) {
+    function slam({ pc, len, h, calls, par, mine, opp, ok, up, str, p }) {
       if (!calls.length || calls[0].p % 2 !== p % 2) return null;
       const us = calls.filter(x => x.p % 2 === p % 2), o = us[0].b, iOpened = us[0].p === p;
       const M = o === '1♥' ? 2 : o === '1♠' ? 3 : -1;
-      const isSpl = (b, m) => {const x = str(b); return x < 4 && x !== m && +b[0] === (x > m ? 1 : 2) + 2 && !(m >= 0 && +b[0] === 3 && x < 2)};
+      const isSpl = (b, m) => { const x = str(b); return x < 4 && x !== m && +b[0] === (x > m ? 1 : 2) + 2 && !(m >= 0 && +b[0] === 3 && x < 2) };
       const spl = M >= 0 && us.length > 1 && us[0].p !== us[1].p && !opp.length && isSpl(us[1].b, M);
       // uzgodniony kolor
       let t = spl || (M >= 0 && us.length > 1 && ['3♣', '3♦'].includes(us[1].b) && us[1].p !== us[0].p) ? M : -1;
@@ -622,13 +623,13 @@
       // nowy splinter
       if (M >= 0 && !iOpened && !mine.length && us.length === 1 && !opp.length && len[M] >= 4 && pc >= 11 && pc <= 15) {
         const x = [0, 1, 2, 3].find(y => y !== M && len[y] <= 1);
-        if (x !== undefined) {const b = ((x > M ? 1 : 2) + 2) + STRAINS[x]; if (isSpl(b, M)) return ok(b)}
+        if (x !== undefined) { const b = ((x > M ? 1 : 2) + 2) + STRAINS[x]; if (isSpl(b, M)) return ok(b) }
       }
       if (t < 0) return null;
       const game = (t >= 2 ? '4' : '5') + STRAINS[t];
       if (rank(last()) >= rank(game)) return spl || mine.some(b => str(b) !== t) ? 'pas' : null;
       // cue bid: najtańsza kontrola poniżej końcówki w uzgodnionym kolorze
-      const cue = () => {for (const x of [0, 1, 2, 3]) {const b = up(x); if (x !== t && b !== 'pas' && rank(b) < rank(game) && !us.some(u => u.b.slice(1) === STRAINS[x] && +u.b[0] >= 3) && control(x)) return b} return null};
+      const cue = () => { for (const x of [0, 1, 2, 3]) { const b = up(x); if (x !== t && b !== 'pas' && rank(b) < rank(game) && !us.some(u => u.b.slice(1) === STRAINS[x] && +u.b[0] >= 3) && control(x)) return b } return null };
       const cued = us.length > 2 && pb && str(pb) !== t && str(pb) < 4 && +pb[0] >= 3;
       if (spl && iOpened && mine.length === 1) return pc >= 18 ? ok('4BA') : (pc >= 15 && cue()) || ok(game);
       if (cued) return pc >= 16 ? ok('4BA') : (pc >= 12 && cue()) || ok(game);
@@ -638,7 +639,7 @@
     }
 
     // Kontry i licytacja po interwencji (naturalna)
-    function dbl({p, pc, len, h, calls, mine, par, opp, ok, up, str}) {
+    function dbl({ p, pc, len, h, calls, mine, par, opp, ok, up, str }) {
       if (!calls.length) return null;
       const n = bids.length, rho = bids[n - 1], pd = bids[n - 2], lb = last(), ls = str(lb);
       const myX = bids.some((b, i) => seat(i) === p && (b === 'X' || b === 'XX'));
@@ -661,7 +662,7 @@
       // otwierający po kontrze wywoławczej partnera
       if (pd === 'X' && iOpened && mine.length === 1 && !par.length) {
         const m = [3, 2].find(x => len[x] >= 4 && !theirs.includes(x) && x !== str(mine[0]));
-        if (m !== undefined) {const b = up(m); return pc >= 16 ? ok((+b[0] + 1) + STRAINS[m]) : b}
+        if (m !== undefined) { const b = up(m); return pc >= 16 ? ok((+b[0] + 1) + STRAINS[m]) : b }
         const own = str(mine[0]);
         if (own < 4 && len[own] >= 6) return up(own);
         if (theirs.every(x => x < 4 && stop(h, x))) return up(4);
@@ -701,7 +702,7 @@
     }
 
     // Konwencje: działają, gdy przeciwnicy milczą (odpowiedzi na otwarcia z 2 także po ich wejściu)
-    function conv({p, pc, len, h, calls, mine, par, opp, ok, up}) {
+    function conv({ p, pc, len, h, calls, mine, par, opp, ok, up }) {
       if (!par.length || calls[0].p % 2 !== p % 2) return null;
       const o = calls[0].b, iOpened = calls[0].p === p, quiet = !opp.length;
       const M = o[1] === '♥' ? 2 : 3;
@@ -710,8 +711,8 @@
         if (!iOpened) {
           if (mine.length || par.length > 1) return 'pas';
           if (o === '2♦') return ok(pc >= 15 ? '2BA' : '2♥');
-          if (o === '2♣') {const m = len[3] > len[2] ? 3 : 2; return ok((pc >= 13 && len[m] >= 3 ? '4' : pc >= 10 && len[m] >= 3 ? '3' : '2') + STRAINS[m])}
-          if (o === '2BA') {const m = len[1] > len[0] ? 1 : 0; return ok((pc >= 14 && len[m] >= 4 ? '5' : '3') + STRAINS[m])}
+          if (o === '2♣') { const m = len[3] > len[2] ? 3 : 2; return ok((pc >= 13 && len[m] >= 3 ? '4' : pc >= 10 && len[m] >= 3 ? '3' : '2') + STRAINS[m]) }
+          if (o === '2BA') { const m = len[1] > len[0] ? 1 : 0; return ok((pc >= 14 && len[m] >= 4 ? '5' : '3') + STRAINS[m]) }
           if (len[M] >= 3) return pc >= 14 ? ok('4' + o[1]) : len[M] >= 4 ? ok('3' + o[1]) : 'pas';
           return len[M] <= 1 ? ok('3♣') : 'pas';
         }
@@ -732,7 +733,7 @@
       if (o === '1BA') { // Stayman i teksasy
         const k = bids.findIndex(isBid);
         if (bids[k + 1] && bids[k + 1] !== 'pas') return null; // po wejściu przeciwnika licytacja naturalna
-        const to = {'2♦': 2, '2♥': 3, '4♦': 2, '4♥': 3};
+        const to = { '2♦': 2, '2♥': 3, '4♦': 2, '4♥': 3 };
         if (iOpened) {
           const r = par[0], x = par[1];
           if (mine.length === 1) {
@@ -821,19 +822,19 @@
       const count = m => C[m];
       const top = m => 31 - Math.clz32(m);
       const M = []; for (let d = 0; d <= 13; d++)M.push(d ? ((1 << 2 * d) - 1) << (26 - 2 * d) : 0);
-      function owners(s) {let o = 0, sh = 24; for (let m = h[0][s] | h[1][s] | h[2][s] | h[3][s]; m;) {const b = 1 << top(m); m ^= b; o |= (h[0][s] & b ? 0 : h[1][s] & b ? 1 : h[2][s] & b ? 2 : 3) << sh; sh -= 2} return o}
+      function owners(s) { let o = 0, sh = 24; for (let m = h[0][s] | h[1][s] | h[2][s] | h[3][s]; m;) { const b = 1 << top(m); m ^= b; o |= (h[0][s] & b ? 0 : h[1][s] & b ? 1 : h[2][s] & b ? 2 : 3) << sh; sh -= 2 } return o }
       // czy N-S wezmą jeszcze co najmniej need lew; w[kolor] dostaje istotne karty
       function start(lead, need, left, w) {
         w[0] = w[1] = w[2] = w[3] = 0;
         if (need <= 0) return true;
         if (need > left) return false;
         const all = [0, 0, 0, 0], o = [0, 0, 0, 0]; let key = '' + lead;
-        for (let s = 0; s < 4; s++) {for (let p = 0; p < 4; p++) {all[s] |= h[p][s]; key += ',' + count(h[p][s])} o[s] = owners(s)}
+        for (let s = 0; s < 4; s++) { for (let p = 0; p < 4; p++) { all[s] |= h[p][s]; key += ',' + count(h[p][s]) } o[s] = owners(s) }
         let list = tt.get(key);
         if (list) for (const e of list) {
           if ((o[0] & M[e.d[0]]) === e.o[0] && (o[1] & M[e.d[1]]) === e.o[1] && (o[2] & M[e.d[2]]) === e.o[2] && (o[3] & M[e.d[3]]) === e.o[3]) {
             const r = need <= e.lo ? true : need > e.hi ? false : null;
-            if (r !== null) {for (let s = 0; s < 4; s++) {let m = all[s]; for (let i = 0; i < e.d[s]; i++) {const b = 1 << top(m); m ^= b; w[s] |= b} } return r}
+            if (r !== null) { for (let s = 0; s < 4; s++) { let m = all[s]; for (let i = 0; i < e.d[s]; i++) { const b = 1 << top(m); m ^= b; w[s] |= b } } return r }
           }
         }
         let res = null;
@@ -844,20 +845,20 @@
         for (let s = 0; s < 4; s++) {
           if (trump >= 0 && s !== trump && oppTr) continue;
           let m = all[s], n = 0; const lim = s === trump ? 13 : Math.max(trump < 0 ? 13 : 0, 0);
-          while (m && n < lim) {const b = 1 << top(m); if (!(h[lead][s] & b)) break; m ^= b; qw[s] |= b; n++}
+          while (m && n < lim) { const b = 1 << top(m); if (!(h[lead][s] & b)) break; m ^= b; qw[s] |= b; n++ }
           q += n;
         }
-        if (q >= want) {res = !side; for (let s = 0; s < 4; s++)w[s] = qw[s]}
+        if (q >= want) { res = !side; for (let s = 0; s < 4; s++)w[s] = qw[s] }
         else if (trump >= 0 && all[trump]) { // górne atuty w jednej ręce to pewne lewy
           let m = all[trump]; const p = [0, 1, 2, 3].find(p => h[p][trump] & (1 << top(m)));
-          let n = 0, u = 0; while (m) {const b = 1 << top(m); if (!(h[p][trump] & b)) break; m ^= b; u |= b; n++}
-          if (n >= ((p & 1) ? left - need + 1 : need)) {res = !(p & 1); w[trump] = u}
+          let n = 0, u = 0; while (m) { const b = 1 << top(m); if (!(h[p][trump] & b)) break; m ^= b; u |= b; n++ }
+          if (n >= ((p & 1) ? left - need + 1 : need)) { res = !(p & 1); w[trump] = u }
         }
         if (res === null) res = play(lead, need, left, 0, lead, -1, -1, -1, all, w);
         const d = [], so = [];
-        for (let s = 0; s < 4; s++) {const low = w[s] & -w[s]; d[s] = low ? count(all[s] & ~(low - 1)) : 0; so[s] = o[s] & M[d[s]]}
+        for (let s = 0; s < 4; s++) { const low = w[s] & -w[s]; d[s] = low ? count(all[s] & ~(low - 1)) : 0; so[s] = o[s] & M[d[s]] }
         if (!list) tt.set(key, list = []);
-        list.push({d, o: so, lo: res ? need : 0, hi: res ? 13 : need - 1});
+        list.push({ d, o: so, lo: res ? need : 0, hi: res ? 13 : need - 1 });
         return res;
       }
       function play(lead, need, left, n, best, bs, br, led, all, w) {
@@ -868,11 +869,11 @@
           let m = hp[s], prev = false;
           for (let a = all[s]; a;) {
             const r = top(a), b = 1 << r; a ^= b;
-            if (!(m & b)) {prev = false; continue}
+            if (!(m & b)) { prev = false; continue }
             if (prev) continue; prev = true;
             const beats = !n || (s === bs ? r > br : s === trump);
             let v;
-            if (!n) {const others = all[s] & ~hp[s]; v = others && b > others ? 60 + r : 20 - r + count(hp[s])}
+            if (!n) { const others = all[s] & ~hp[s]; v = others && b > others ? 60 + r : 20 - r + count(hp[s]) }
             else if (((best ^ p) & 1) === 0) v = 30 - r;           // partner bierze: dołóż nisko
             else v = beats ? 60 - r : 30 - r;                    // przebij najtaniej
             if (n && !hp[led] && s !== trump) v += count(hp[s]); // zrzutka z długiego
@@ -894,7 +895,7 @@
             if (count(played) > 1) cw[ns2] |= 1 << nr;
           }
           hp[s] ^= b;
-          if (res === ns) {for (let i = 0; i < 4; i++)w[i] = cw[i]; return res}
+          if (res === ns) { for (let i = 0; i < 4; i++)w[i] = cw[i]; return res }
           for (let i = 0; i < 4; i++)acc[i] |= cw[i];
         }
         for (let i = 0; i < 4; i++)w[i] = acc[i];
@@ -903,7 +904,7 @@
       return function (leader, guess) { // liczba lew N-S
         const left = h[leader].reduce((t, m) => t + count(m), 0), w = [0, 0, 0, 0];
         let lo = 0, hi = left, g = guess;
-        while (lo < hi) {const need = Math.min(hi, Math.max(lo + 1, g)); if (start(leader, need, left, w)) {lo = need; g = need + 1} else {hi = need - 1; g = need - 1} }
+        while (lo < hi) { const need = Math.min(hi, Math.max(lo + 1, g)); if (start(leader, need, left, w)) { lo = need; g = need + 1 } else { hi = need - 1; g = need - 1 } }
         return lo;
       };
     }
@@ -916,9 +917,9 @@
       const code = solver.toString() + ';onmessage=e=>{const{deal,st}=e.data,f=solver(deal,st===4?-1:3-st);let g=7;for(let d=0;d<4;d++){g=f((d+1)&3,g);postMessage({d,st,t:d&1?13-g:g})}}';
       const deal = hands.map(h => [0, 1, 2, 3].map(x => h.filter(c => Math.floor(c / 13) === x).reduce((m, c) => m | 1 << (12 - c % 13), 0)));
       const t0 = Date.now(); let ready = 0;
-      const status = t => {const e = document.getElementById('status'); if (e) e.textContent = t};
+      const status = t => { const e = document.getElementById('status'); if (e) e.textContent = t };
       const tick = () => status((slow ? 'Tryb bez wątków, ekran może chwilami nie reagować. ' : '') + 'Policzone ' + ready + ' z 20 pól, ' + Math.round((Date.now() - t0) / 1000) + ' s');
-      const show = (d, st, t) => {const c = document.getElementById('c' + d + '-' + st); if (c) c.textContent = t > 6 ? t - 6 : '–'; ready++; tick(); if (ready === 20) clearInterval(timer)};
+      const show = (d, st, t) => { const c = document.getElementById('c' + d + '-' + st); if (c) c.textContent = t > 6 ? t - 6 : '–'; ready++; tick(); if (ready === 20) clearInterval(timer) };
       // gdy przeglądarka blokuje wątki: po jednym polu, z przerwą na odświeżenie ekranu
       const fallback = () => {
         if (slow || id !== run) return;
@@ -927,7 +928,7 @@
         const step = () => {
           if (id !== run || n === 20) return;
           const st = n >> 2, d = n & 3;
-          if (!d) {f = solver(deal, st === 4 ? -1 : 3 - st); g = 7}
+          if (!d) { f = solver(deal, st === 4 ? -1 : 3 - st); g = 7 }
           g = f((d + 1) & 3, g); show(d, st, d & 1 ? 13 - g : g); n++;
           setTimeout(step, 50);
         };
@@ -935,17 +936,17 @@
       };
       timer = setInterval(tick, 1000);
       try {
-        const url = URL.createObjectURL(new Blob([code], {type: 'text/javascript'}));
+        const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
         for (let st = 0; st < 5; st++) {
           const w = new Worker(url); workers.push(w);
-          w.onmessage = e => {if (!slow && id === run) show(e.data.d, e.data.st, e.data.t)};
-          w.onerror = e => {if (e.preventDefault) e.preventDefault(); fallback()};
-          w.postMessage({deal, st});
+          w.onmessage = e => { if (!slow && id === run) show(e.data.d, e.data.st, e.data.t) };
+          w.onerror = e => { if (e.preventDefault) e.preventDefault(); fallback() };
+          w.postMessage({ deal, st });
         }
         tick();
-      } catch (e) {fallback()}
+      } catch (e) { fallback() }
     }
-    const table = () => '<table><tr><th>Rozgrywa</th>' + STRAINS.map(x => '<th>' + color(x) + '</th>').join('') + '</tr>' + [2, 0, 3, 1].map(i => {const d = i; return '<tr><th>' + ['N', 'E', 'S', 'W'][d] + '</th>' + STRAINS.map((x, st) => '<td id="c' + d + '-' + st + '">…</td>').join('') + '</tr>'}).join('') + '</table><p><small>Najwyższy kontrakt do wygrania przy grze w otwarte karty; „–” to żaden. Liczenie może potrwać kilka minut.</small></p><p id="status"></p>';
+    const table = () => '<table><tr><th>Rozgrywa</th>' + STRAINS.map(x => '<th>' + color(x) + '</th>').join('') + '</tr>' + [2, 0, 3, 1].map(i => { const d = i; return '<tr><th>' + ['N', 'E', 'S', 'W'][d] + '</th>' + STRAINS.map((x, st) => '<td id="c' + d + '-' + st + '">…</td>').join('') + '</tr>' }).join('') + '</table><p><small>Najwyższy kontrakt do wygrania przy grze w otwarte karty; „–” to żaden. Liczenie może potrwać kilka minut.</small></p><p id="status"></p>';
     function contract() {
       const c = last();
       if (!c) return 'Cztery pasy';
@@ -975,7 +976,7 @@
       '</table>'
       : '<p>Zaczynasz licytację.</p>';
     function render() {
-      if (!done && seat(bids.length) !== 2) {bid(bot()); return }
+      if (!done && seat(bids.length) !== 2) { bid(bot()); return }
       if (done) {
         app.innerHTML = '<div class="panel"><h2>Kontrakt: ' + color(contract()) + '</h2>' + table() + '' + auction() + '</div>' + [2, 0, 3, 1].map(i => '<div class="panel"><h2>' + NAMES[i] + ', ' + hcp(hands[i]) + ' PC</h2>' + handHtml(hands[i]) + '</div>').join('') + '<button class="main" id="next">Następne rozdanie</button>';
         document.getElementById('next').onclick = deal;
@@ -983,7 +984,7 @@
         return;
       }
       let box = '';
-      for (let l = 1; l <= 7; l++)box += STRAINS.map(x => {const b = l + x; return '<button data-b="' + b + '"' + (rank(b) <= rank(last()) ? ' disabled' : '') + '>' + color(b) + '</button>'}).join('');
+      for (let l = 1; l <= 7; l++)box += STRAINS.map(x => { const b = l + x; return '<button data-b="' + b + '"' + (rank(b) <= rank(last()) ? ' disabled' : '') + '>' + color(b) + '</button>' }).join('');
       app.innerHTML = '<div class="panel"><h2>Rozdanie ' + num + ', Twoja ręka: ' + hcp(hands[2]) + ' PC</h2>' + handHtml(hands[2]) + '</div><div class="panel">' + auction() + '</div><div class="panel"><div class="box">' + box + '</div><div class="box">' + ['X', 'XX'].map(x => '<button data-b="' + x + '"' + (can(x) ? '' : ' disabled') + '>' + (x === 'X' ? 'Kontra X' : 'Rekontra XX') + '</button>').join('') + '</div><button class="main" data-b="pas">Pas</button></div>';
       app.querySelectorAll('[data-b]').forEach(e => e.onclick = () => bid(e.dataset.b));
     }
