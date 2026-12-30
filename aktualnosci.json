@@ -1,23 +1,23 @@
 [
     {
         "id": 1,
+        "tytul": "Regulamin Rozgrywek Kadry Mikstowej 2027",
+        "opis": "Aktualność ze strony PZBS.",
+        "data": "poniedziałek, 28 grudnia 2026 12:31",
+        "link": "https://www.pzbs.pl/nowosci/10099-regulamin-rozgrywek-kadry-mikstowej-2027"
+    },
+    {
+        "id": 2,
+        "tytul": "Stypendia „Oja\" Nowaka 2027",
+        "opis": "Aktualność ze strony PZBS.",
+        "data": "czwartek, 24 grudnia 2026 15:30",
+        "link": "https://www.pzbs.pl/nowosci/10097-stypendia-ojaq-nowaka-2027"
+    },
+    {
+        "id": 3,
         "tytul": "odszedł Bogusław Pawszak",
         "opis": "Aktualność ze strony PZBS.",
         "data": "środa, 23 grudnia 2026 12:05",
         "link": "https://www.pzbs.pl/nowosci/10096-2026-12-23-12-18-08"
-    },
-    {
-        "id": 2,
-        "tytul": "Kadra U-26/U-31 Kryterium I - komunikat techniczny",
-        "opis": "Aktualność ze strony PZBS.",
-        "data": "poniedziałek, 21 grudnia 2026 17:55",
-        "link": "https://www.pzbs.pl/nowosci/10095-kadra-u-26u-31-kryterium-i-komunikat-techniczny"
-    },
-    {
-        "id": 3,
-        "tytul": "ORLEN Mistrzostwa Polski 60+",
-        "opis": "Aktualność ze strony PZBS.",
-        "data": "poniedziałek, 21 grudnia 2026 10:40",
-        "link": "https://www.pzbs.pl/nowosci/10092-orlen-mistrzostwa-polski-60"
     }
 ]
