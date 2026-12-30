@@ -1,0 +1,35 @@
+name: Aktualizacja MaxBridge
+
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  aktualizacja:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+
+      - name: Zainstaluj Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Aktualizuj wiadomości PZBS
+        run: python aktualizuj_maxbridge.py
+
+      - name: Zapisz zmiany
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add aktualnosci.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Automatyczna aktualizacja PZBS"
+            git push
+          fi
