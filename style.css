@@ -1076,109 +1076,110 @@ textarea {
         margin: 15mm;
     }
 
-    body>header,
-    body>.page-title,
-    body>main,
-    body>footer {
+    .page-zestawy>header,
+    .page-zestawy>.page-title,
+    .page-zestawy>main,
+    .page-zestawy>footer {
         display: none !important;
     }
+}
 
-    body {
-        margin: 0 !important;
-        background: white !important;
-        color: black !important;
-    }
+body {
+    margin: 0 !important;
+    background: white !important;
+    color: black !important;
+}
 
-    #wydruk-zestawu {
-        display: block !important;
-    }
+#wydruk-zestawu {
+    display: block !important;
+}
 
-    .print-board {
-        break-after: page;
-        page-break-after: always;
-        break-inside: avoid;
-        page-break-inside: avoid;
-        color: black;
-    }
+.print-board {
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    color: black;
+}
 
-    .print-board:last-child {
-        break-after: auto;
-        page-break-after: auto;
-    }
+.print-board:last-child {
+    break-after: auto;
+    page-break-after: auto;
+}
 
-    .print-board h1 {
-        text-align: center;
-        font-size: 18pt;
-        color: black;
-        margin-bottom: 12mm;
-    }
+.print-board h1 {
+    text-align: center;
+    font-size: 18pt;
+    color: black;
+    margin-bottom: 12mm;
+}
 
-    .print-board>p {
-        text-align: center;
-        font-size: 12pt;
-        margin-bottom: 15mm;
-    }
+.print-board>p {
+    text-align: center;
+    font-size: 12pt;
+    margin-bottom: 15mm;
+}
 
-    .print-deal-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-template-areas:
-            ". north ."
-            "west center east"
-            ". south .";
-        gap: 5mm;
-        align-items: center;
-    }
+.print-deal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+        ". north ."
+        "west center east"
+        ". south .";
+    gap: 5mm;
+    align-items: center;
+}
 
-    .print-N {
-        grid-area: north;
-    }
+.print-N {
+    grid-area: north;
+}
 
-    .print-W {
-        grid-area: west;
-    }
+.print-W {
+    grid-area: west;
+}
 
-    .print-E {
-        grid-area: east;
-    }
+.print-E {
+    grid-area: east;
+}
 
-    .print-S {
-        grid-area: south;
-    }
+.print-S {
+    grid-area: south;
+}
 
-    .print-hand {
-        border: 1px solid #777;
-        border-radius: 6px;
-        padding: 4mm;
-        min-width: 0;
-        break-inside: avoid;
-        background: white;
-    }
+.print-hand {
+    border: 1px solid #777;
+    border-radius: 6px;
+    padding: 4mm;
+    min-width: 0;
+    break-inside: avoid;
+    background: white;
+}
 
-    .print-hand h2 {
-        font-size: 11pt;
-        text-align: center;
-        color: black;
-        margin: 0 0 4mm;
-    }
+.print-hand h2 {
+    font-size: 11pt;
+    text-align: center;
+    color: black;
+    margin: 0 0 4mm;
+}
 
-    .print-hand p {
-        font-size: 9pt;
-        margin: 2mm 0;
-        white-space: nowrap;
-        color: black;
-    }
+.print-hand p {
+    font-size: 9pt;
+    margin: 2mm 0;
+    white-space: nowrap;
+    color: black;
+}
 
-    .print-hand .print-red {
-        color: #b71c1c;
-    }
+.print-hand .print-red {
+    color: #b71c1c;
+}
 
-    .print-center {
-        grid-area: center;
-        text-align: center;
-        font-size: 10pt;
-        color: black;
-    }
+.print-center {
+    grid-area: center;
+    text-align: center;
+    font-size: 10pt;
+    color: black;
+}
 }
 
 /* Przyciski narzędzi MaxBridge LAB */
