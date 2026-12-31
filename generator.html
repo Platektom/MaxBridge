@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Generator rozdań | MaxBridge LAB</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="bar">
+            <a class="brand" href="index.html">
+                Max<span>Bridge ♠</span>
+            </a>
+
+            <nav aria-label="Menu główne">
+                <a href="index.html">Start</a>
+                <a href="lab.html">MaxBridge LAB</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-title">
+        <div class="wrap">
+            <div class="eyebrow">♠ ♥ ♦ ♣ MAXBRIDGE LAB</div>
+            <h1>Generator rozdań</h1>
+            <p>Losuj i analizuj kompletne rozdania brydżowe.</p>
+        </div>
+    </section>
+
+    <main>
+        <section class="lab-section">
+            <div class="wrap">
+                <div class="deal-info">
+                    <div class="deal-info-item">
+                        <span>Rozdanie</span>
+                        <strong id="numer-rozdania">1</strong>
+                    </div>
+
+                    <div class="deal-info-item">
+                        <span>Rozdaje</span>
+                        <strong id="rozdajacy">N</strong>
+                    </div>
+
+                    <div class="deal-info-item">
+                        <span>Założenia</span>
+                        <strong id="zalozenia">Obie przed partią</strong>
+                    </div>
+                </div>
+                <div class="generator-controls">
+                    <div class="deal-number-control">
+                        <label for="wybrany-numer">Numer rozdania:</label>
+
+                        <input type="number" id="wybrany-numer" min="1" max="999" value="1">
+
+                        <button id="generuj-numer" type="button">
+                            Generuj wybrane
+                        </button>
+                    </div>
+                    <button id="losuj-rozdanie" type="button">
+                        🃏 Wylosuj rozdanie
+                    </button>
+                    <button id="drukuj-rozdanie" type="button">
+                        🖨️ Drukuj rozdanie
+                    </button>
+                    <button id="eksport-pbn" type="button">
+                        💾 Eksportuj PBN
+                    </button>
+                    <p id="generator-status" role="status">
+                        Kliknij przycisk, aby rozpocząć.
+                    </p>
+                </div>
+
+                <div class="deal-grid">
+                    <div class="hand north" id="hand-N"></div>
+                    <div class="hand west" id="hand-W"></div>
+                    <div class="deal-center" aria-hidden="true">
+                        <span>N</span>
+                        <span>W&nbsp;&nbsp;E</span>
+                        <span>S</span>
+                    </div>
+                    <div class="hand east" id="hand-E"></div>
+                    <div class="hand south" id="hand-S"></div>
+                </div>
+
+                <p class="deal-note">
+                    PC: A = 4, K = 3, D = 2, W = 1.
+                    Każda ręka zawiera 13 kart.
+                </p>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div><strong>MaxBridge ♠</strong></div>
+            <div class="footer-copyright">
+                <img src="favicon.ico" alt="" class="footer-logo">
+                <span>© MaxBridge</span>
+            </div>
+            <div>♠ ♥ ♦ ♣ <a href="kontakt.html">Kontakt</a></div>
+        </div>
+    </footer>
+
+    <script src="generator.js"></script>
+</body>
+
+</html>
