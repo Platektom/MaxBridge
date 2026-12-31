@@ -434,3 +434,762 @@ textarea {
     object-fit: contain;
     flex-shrink: 0;
 }
+
+/* =====================================
+   MAXBRIDGE LAB
+   ===================================== */
+
+.lab-section {
+    padding: 65px 0 85px;
+}
+
+.lab-intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.lab-intro h2 {
+    margin-bottom: 12px;
+}
+
+.lab-intro p {
+    max-width: 650px;
+    margin: 0 auto;
+    opacity: 0.8;
+}
+
+.lab-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.lab-card {
+    position: relative;
+    padding: 32px;
+    border-radius: 20px;
+    background: linear-gradient(145deg,
+            #123f32,
+            #082b23);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    color: #ffffff;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    transition: transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.lab-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+}
+
+.lab-featured {
+    border: 2px solid #d4af37;
+}
+
+.lab-icon {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.lab-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.15);
+    color: #f1d477;
+    font-size: 0.8rem;
+    margin-bottom: 14px;
+}
+
+.lab-card h3 {
+    color: #ffffff;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.lab-card p {
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.lab-button {
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lab-card {
+        padding: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lab-card {
+        transition: none;
+    }
+}
+
+/* =====================================
+   MAXBRIDGE LAB - GENERATOR ROZDAN
+   ===================================== */
+
+.generator-controls {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.generator-controls button {
+    background: #d4af37;
+    color: #082b23;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 28px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.generator-controls button:hover {
+    background: #f1d477;
+}
+
+#generator-status {
+    margin-top: 14px;
+}
+
+.deal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+        ". north ."
+        "west center east"
+        ". south .";
+    gap: 18px;
+    align-items: center;
+}
+
+.north {
+    grid-area: north;
+}
+
+.south {
+    grid-area: south;
+}
+
+.east {
+    grid-area: east;
+}
+
+.west {
+    grid-area: west;
+}
+
+.hand {
+    background: #ffffff;
+    color: #082b23;
+    border: 2px solid #d4af37;
+    border-radius: 16px;
+    padding: 20px;
+    min-width: 0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.hand h3 {
+    color: #082b23;
+    margin: 0 0 15px;
+    text-align: center;
+}
+
+.suit-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 8px 0;
+    font-size: 1.1rem;
+}
+
+.suit-symbol {
+    font-size: 1.35rem;
+    font-weight: bold;
+    min-width: 25px;
+    color: #111111;
+}
+
+.red-suit {
+    color: #c62828;
+}
+
+.deal-center {
+    grid-area: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+    color: #d4af37;
+    font-size: 1.3rem;
+}
+
+.deal-note {
+    text-align: center;
+    margin-top: 30px;
+}
+
+@media (max-width: 750px) {
+    .deal-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "north"
+            "east"
+            "south"
+            "west";
+    }
+
+    .deal-center {
+        display: none;
+    }
+}
+
+/* =====================================
+   MAXBRIDGE LAB - INFORMACJE ROZDANIA
+   ===================================== */
+
+.deal-info {
+    display: grid;
+    * grid-template-columns: repeat(*, minmax(0, 1fr));
+    gap: 18px;
+    * margin-bottom: 30px;
+}
+
+.deal-i*fo-item {
+    background: linear-g*adient(145deg, #123f32, #082b23);
+    * border: 1px solid #d4af37;
+    *order-radius: 14px;
+    padding: 1*px;
+    text-align: center;
+    co*or: #ffffff;
+}
+
+.deal-info-item sp*n {
+    display: block;
+    font-s*ze: 0.85rem;
+    opacity: 0.75;
+    * margin-bottom: 8px;
+}
+
+.deal-info*item strong {
+    display: block;
+    * color: #f1d477;
+    font-size: *.15rem;
+}
+
+@media (max-width: 600p*) {
+    .deal-info {
+        grid-*emplate-columns: 1fr;
+        gap: *12px;
+    }
+}
+
+/* Wybór numeru rozdania */
+
+.deal-number-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.deal-number-control label {
+    font-weight: 600;
+}
+
+.deal-number-control input {
+    width: 85px;
+    padding: 12px;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.deal-number-control button {
+    padding: 12px 18px;
+}
+
+/* =====================================
+   MAXBRIDGE LAB - DRUKOWANIE ROZDANIA
+   ===================================== */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 15mm;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+        margin: 0;
+        font-size: 12pt;
+    }
+
+    header,
+    footer,
+    .page-title,
+    .generator-controls,
+    .deal-note {
+        display: none !important;
+    }
+
+    main,
+    main section,
+    .lab-section,
+    .wrap {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        box-shadow: none !important;
+    }
+
+    .deal-info {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8mm;
+        margin-bottom: 15mm;
+    }
+
+    .deal-info-item {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #777;
+        box-shadow: none !important;
+        padding: 10px;
+    }
+
+    .deal-info-item span,
+    .deal-info-item strong {
+        color: black !important;
+        opacity: 1 !important;
+    }
+
+    .deal-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas:
+            ". north ."
+            "west center east"
+            ". south .";
+        gap: 5mm;
+        align-items: center;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .hand {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #777;
+        box-shadow: none !important;
+        padding: 10px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .hand h3 {
+        color: black !important;
+        font-size: 11pt;
+    }
+
+    .suit-row {
+        font-size: 10pt;
+        gap: 5px;
+        white-space: nowrap;
+    }
+
+    .suit-symbol {
+        font-size: 12pt;
+        min-width: 16px;
+    }
+
+    .red-suit {
+        color: #c62828 !important;
+    }
+
+    .deal-center {
+        display: flex !important;
+        color: black !important;
+        font-size: 12pt;
+    }
+}
+
+/* =====================================
+   MAXBRIDGE LAB - ZESTAWY TURNIEJOWE
+   ===================================== */
+
+.tournament-panel {
+    background: linear-gradient(145deg,
+            #123f32,
+            #082b23);
+
+    border: 1px solid #d4af37;
+    border-radius: 20px;
+    padding: 35px;
+    color: white;
+    margin-bottom: 35px;
+}
+
+.tournament-panel h2 {
+    color: #f1d477;
+    margin-bottom: 25px;
+}
+
+.tournament-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.tournament-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tournament-field label {
+    font-weight: 600;
+}
+
+.tournament-field input,
+.tournament-field select {
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #d4af37;
+    background: white;
+    color: #082b23;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tournament-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.tournament-actions button {
+    padding: 13px 20px;
+    background: #d4af37;
+    color: #082b23;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tournament-actions button:hover:not(:disabled) {
+    background: #f1d477;
+}
+
+.tournament-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tournament-notice {
+    margin-top: 20px;
+    color: #f1d477;
+    font-size: 0.9rem;
+}
+
+.tournament-results {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid #d4af37;
+}
+
+.tournament-results h2 {
+    color: #082b23;
+    margin-bottom: 20px;
+}
+
+.tournament-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.tournament-table-wrap {
+    overflow-x: auto;
+}
+
+.tournament-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tournament-table th {
+    background: #123f32;
+    color: white;
+    padding: 15px;
+}
+
+.tournament-table td {
+    padding: 14px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.tournament-table tbody tr:hover {
+    background: #f7f5ec;
+}
+
+@media (max-width: 700px) {
+
+    .tournament-form {
+        grid-template-columns: 1fr;
+    }
+
+    .tournament-panel,
+    .tournament-results {
+        padding: 20px;
+    }
+
+    .tournament-actions {
+        flex-direction: column;
+    }
+
+    .tournament-actions button {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   MAXBRIDGE LAB - WYROWNANIE PANELU
+   ===================================== */
+
+.tournament-form {
+    align-items: end;
+}
+
+.tournament-field {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.tournament-field input,
+.tournament-field select {
+    height: 52px;
+    min-height: 52px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    line-height: normal;
+}
+
+.tournament-field label {
+    min-height: 22px;
+    display: flex;
+    align-items: center;
+}
+
+.tournament-actions {
+    align-items: center;
+}
+
+.tournament-actions button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Podgląd rozdania turniejowego */
+
+.tournament-preview {
+    margin-top: 35px;
+    padding: 25px;
+    border: 1px solid #d4af37;
+    border-radius: 18px;
+    background: #f7f5ec;
+}
+
+.tournament-preview[hidden] {
+    display: none !important;
+}
+
+.tournament-preview h2 {
+    color: #082b23;
+    margin-bottom: 10px;
+}
+
+.tournament-preview>p {
+    margin-bottom: 25px;
+}
+
+.preview-button {
+    background: #d4af37;
+    color: #082b23;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.preview-button:hover {
+    background: #f1d477;
+}
+
+/* =====================================
+   MAXBRIDGE LAB - WYDRUK ZESTAWU
+   ===================================== */
+
+#wydruk-zestawu {
+    display: none;
+}
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 15mm;
+    }
+
+    body>header,
+    body>.page-title,
+    body>main,
+    body>footer {
+        display: none !important;
+    }
+
+    body {
+        margin: 0 !important;
+        background: white !important;
+        color: black !important;
+    }
+
+    #wydruk-zestawu {
+        display: block !important;
+    }
+
+    .print-board {
+        break-after: page;
+        page-break-after: always;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        color: black;
+    }
+
+    .print-board:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .print-board h1 {
+        text-align: center;
+        font-size: 18pt;
+        color: black;
+        margin-bottom: 12mm;
+    }
+
+    .print-board>p {
+        text-align: center;
+        font-size: 12pt;
+        margin-bottom: 15mm;
+    }
+
+    .print-deal-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas:
+            ". north ."
+            "west center east"
+            ". south .";
+        gap: 5mm;
+        align-items: center;
+    }
+
+    .print-N {
+        grid-area: north;
+    }
+
+    .print-W {
+        grid-area: west;
+    }
+
+    .print-E {
+        grid-area: east;
+    }
+
+    .print-S {
+        grid-area: south;
+    }
+
+    .print-hand {
+        border: 1px solid #777;
+        border-radius: 6px;
+        padding: 4mm;
+        min-width: 0;
+        break-inside: avoid;
+        background: white;
+    }
+
+    .print-hand h2 {
+        font-size: 11pt;
+        text-align: center;
+        color: black;
+        margin: 0 0 4mm;
+    }
+
+    .print-hand p {
+        font-size: 9pt;
+        margin: 2mm 0;
+        white-space: nowrap;
+        color: black;
+    }
+
+    .print-hand .print-red {
+        color: #b71c1c;
+    }
+
+    .print-center {
+        grid-area: center;
+        text-align: center;
+        font-size: 10pt;
+        color: black;
+    }
+}
+
+/* Przyciski narzędzi MaxBridge LAB */
+
+.lab-featured .lab-button {
+    margin-right: 10px;
+    margin-bottom: 10px;
+    text-decoration: none;
+}
+
+.lab-featured .lab-button:hover {
+    background: #d4af37;
+    color: #082b23;
+}

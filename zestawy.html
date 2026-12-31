@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Zestawy turniejowe | MaxBridge LAB</title>
+
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="bar">
+            <a class="brand" href="index.html">
+                Max<span>Bridge ♠</span>
+            </a>
+
+            <nav aria-label="Menu główne">
+                <a href="index.html">Start</a>
+                <a href="lab.html">MaxBridge LAB</a>
+                <a href="generator.html">Generator rozdań</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-title">
+        <div class="wrap">
+            <div class="eyebrow">
+                ♠ ♥ ♦ ♣ MAXBRIDGE LAB
+            </div>
+
+            <h1>Generator zestawów turniejowych</h1>
+
+            <p>
+                Przygotuj komplet rozdań brydżowych
+                do wykorzystania podczas turnieju.
+            </p>
+        </div>
+    </section>
+
+    <main>
+
+        <section class="lab-section">
+            <div class="wrap">
+
+                <div class="tournament-panel">
+
+                    <h2>🏆 Konfiguracja zestawu</h2>
+
+                    <div class="tournament-form">
+
+                        <div class="tournament-field">
+                            <label for="liczba-rozd">
+                                Liczba rozdań
+                            </label>
+
+                            <input type="number" id="liczba-rozd" min="1" max="50" step="1" value="16" required>
+                        </div>
+
+                        <div class="tournament-field">
+                            <label for="pierwsze-rozd">
+                                Numer pierwszego rozdania
+                            </label>
+
+                            <input type="number" id="pierwsze-rozd" min="1" max="999" value="1">
+                        </div>
+
+                    </div>
+
+                    <div class="tournament-actions">
+                        <button id="generuj-zestaw" disabled>
+                            🃏 Generuj zestaw
+                        </button>
+
+                        <button id="eksport-zestawu" disabled>
+                            💾 Eksportuj PBN
+                        </button>
+
+                        <button id="drukuj-zestaw" disabled>
+                            🖨️ Drukuj zestaw
+                        </button>
+                    </div>
+
+                    <p class="tournament-notice">
+                        Mechanizm generowania zestawów jest w przygotowaniu.
+                    </p>
+
+                </div>
+
+                <div class="tournament-results">
+
+                    <h2>📋 Wygenerowane rozdania</h2>
+
+                    <div class="tournament-summary">
+                        <span>
+                            Liczba rozdań:
+                            <strong id="suma-rozd">0</strong>
+                        </span>
+
+                        <span>
+                            Status:
+                            <strong id="status-zestawu">
+                                Nie wygenerowano
+                            </strong>
+                        </span>
+                    </div>
+
+                    <div class="tournament-table-wrap">
+                        <table class="tournament-table">
+                            <thead>
+                                <tr>
+                                    <th>Nr</th>
+                                    <th>Rozdaje</th>
+                                    <th>Założenia</th>
+                                    <th>Podgląd</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="lista-rozd">
+                                <tr>
+                                    <td colspan="4">
+                                        Nie wygenerowano jeszcze zestawu.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="podglad-zestawu" class="tournament-preview" hidden>
+
+                        <h2 id="podglad-tytul">Podgląd rozdania</h2>
+
+                        <p id="podglad-informacje"></p>
+
+                        <div class="deal-grid">
+                            <div class="hand north" id="preview-N"></div>
+                            <div class="hand west" id="preview-W"></div>
+
+                            <div class="deal-center" aria-hidden="true">
+                                <span>N</span>
+                                <span>W&nbsp;&nbsp;E</span>
+                                <span>S</span>
+                            </div>
+
+                            <div class="hand east" id="preview-E"></div>
+                            <div class="hand south" id="preview-S"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="wrap">
+
+            <div>
+                <strong>MaxBridge ♠</strong>
+            </div>
+
+            <div class="footer-copyright">
+                <img src="favicon.ico" alt="" class="footer-logo">
+                <span>© MaxBridge</span>
+            </div>
+
+            <div>
+                ♠ ♥ ♦ ♣
+                <a href="kontakt.html">Kontakt</a>
+            </div>
+
+        </div>
+    </footer>
+    <script src="zestawy.js"></script>
+    <div id="wydruk-zestawu" aria-hidden="true"></div>
+</body>
+
+</html>
