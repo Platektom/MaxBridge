@@ -740,9 +740,9 @@ textarea {
         font-size: 12pt;
     }
 
-    body:not(.page-zestawy) > header,
-    body:not(.page-zestawy) > footer,
-    body:not(.page-zestawy) > .page-title,
+    body:not(.page-zestawy)>header,
+    body:not(.page-zestawy)>footer,
+    body:not(.page-zestawy)>.page-title,
     body:not(.page-zestawy) .generator-controls,
     body:not(.page-zestawy) .deal-note {
         display: none !important;
@@ -1160,4 +1160,149 @@ textarea {
 .lab-featured .lab-button:hover {
     background: #d4af37;
     color: #082b23;
+}
+
+/* =====================================
+   MAXBRIDGE LAB - IMPORT PBN
+   ===================================== */
+
+.pbn-panel {
+    background: linear-gradient(145deg, #123f32, #082b23);
+    border: 1px solid #d4af37;
+    border-radius: 20px;
+    padding: 35px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.pbn-panel h2 {
+    color: #f1d477;
+}
+
+.pbn-panel p {
+    color: #e1ece6;
+}
+
+.pbn-upload {
+    margin: 25px 0;
+}
+
+/* =====================================
+   MAXBRIDGE LAB - DRUK IMPORTOWANYCH PBN
+   ===================================== */
+
+#wydruk-pbn {
+    display: none;
+}
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 15mm;
+    }
+
+    /* Ukrywanie interfejsu importera podczas drukowania */
+
+    body.page-import-pbn>header,
+    body.page-import-pbn>.page-title,
+    body.page-import-pbn>main,
+    body.page-import-pbn>footer {
+        display: none !important;
+    }
+
+    /* Pokazujemy wyłącznie przygotowane diagramy */
+
+    body.page-import-pbn>#wydruk-pbn {
+        display: block !important;
+    }
+
+    .page-import-pbn {
+        background: white !important;
+        color: black !important;
+        margin: 0 !important;
+    }
+
+    .page-import-pbn #wydruk-pbn {
+        display: block !important;
+    }
+
+    .page-import-pbn .pbn-print-board {
+        break-after: page;
+        page-break-after: always;
+        break-inside: avoid;
+        color: black;
+    }
+
+    .page-import-pbn .pbn-print-board:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .page-import-pbn .pbn-print-board h1 {
+        text-align: center;
+        font-size: 18pt;
+        color: black;
+        margin-bottom: 12mm;
+    }
+
+    .page-import-pbn .pbn-print-board>p {
+        text-align: center;
+        font-size: 12pt;
+        margin-bottom: 15mm;
+    }
+
+    .page-import-pbn .pbn-print-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas:
+            ". north ."
+            "west . east"
+            ". south .";
+        gap: 5mm;
+        align-items: center;
+    }
+
+    .page-import-pbn .pbn-print-N {
+        grid-area: north;
+    }
+
+    .page-import-pbn .pbn-print-E {
+        grid-area: east;
+    }
+
+    .page-import-pbn .pbn-print-S {
+        grid-area: south;
+    }
+
+    .page-import-pbn .pbn-print-W {
+        grid-area: west;
+    }
+
+    .page-import-pbn .pbn-print-hand {
+        background: white;
+        border: 1px solid #777;
+        border-radius: 6px;
+        padding: 4mm;
+        min-width: 0;
+        break-inside: avoid;
+    }
+
+    .page-import-pbn .pbn-print-hand h2 {
+        color: black;
+        font-size: 11pt;
+        text-align: center;
+        margin: 0 0 4mm;
+    }
+
+    .page-import-pbn .pbn-print-hand p {
+        color: black;
+        font-size: 9pt;
+        margin: 2mm 0;
+        white-space: nowrap;
+    }
+
+    .page-import-pbn .pbn-print-hand .pbn-print-red {
+        color: #b71c1c;
+    }
 }

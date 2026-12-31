@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Import PBN | MaxBridge LAB</title>
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-import-pbn">
+
+    <header>
+        <div class="bar">
+            <a class="brand" href="index.html">
+                Max<span>Bridge ♠</span>
+            </a>
+
+            <nav aria-label="Menu główne">
+                <a href="index.html">Start</a>
+                <a href="lab.html">MaxBridge LAB</a>
+                <a href="generator.html">Generator rozdań</a>
+                <a href="zestawy.html">Zestawy turniejowe</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-title">
+        <div class="wrap">
+            <div class="eyebrow">
+                ♠ ♥ ♦ ♣ MAXBRIDGE LAB
+            </div>
+
+            <h1>Import PBN</h1>
+
+            <p>
+                Wczytuj rozdania brydżowe z plików PBN,
+                analizuj je i przygotowuj do drukowania.
+            </p>
+        </div>
+    </section>
+
+    <main>
+        <section class="lab-section">
+            <div class="wrap">
+
+                <!-- PANEL IMPORTU -->
+
+                <div class="pbn-panel">
+
+                    <h2>📁 Wczytaj plik PBN</h2>
+
+                    <p>
+                        Wybierz plik zawierający pojedyncze
+                        rozdanie lub cały zestaw turniejowy.
+                    </p>
+
+                    <div class="pbn-upload">
+
+                        <label for="plik-pbn">
+                            Wybierz plik z komputera
+                        </label>
+
+                        <input type="file" id="plik-pbn" accept=".pbn">
+
+                    </div>
+
+                    <div class="pbn-actions">
+
+                        <button id="importuj-pbn" type="button" disabled>
+                            📥 Importuj rozdania
+                        </button>
+
+                        <button id="drukuj-pbn" type="button" disabled>
+                            🖨️ Drukuj rozdania
+                        </button>
+
+                    </div>
+
+                    <p id="pbn-komunikat" role="status">
+                        Wybierz plik PBN, aby rozpocząć.
+                    </p>
+
+                </div>
+
+                <!-- PODSUMOWANIE -->
+
+                <div class="pbn-results">
+
+                    <h2>📊 Informacje o imporcie</h2>
+
+                    <div class="pbn-summary">
+
+                        <div>
+                            <span>Nazwa pliku</span>
+                            <strong id="pbn-nazwa">Brak</strong>
+                        </div>
+
+                        <div>
+                            <span>Liczba rozdań</span>
+                            <strong id="pbn-liczba">0</strong>
+                        </div>
+
+                        <div>
+                            <span>Status</span>
+                            <strong id="pbn-status">
+                                Nie zaimportowano
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- TABELA ROZDAŃ -->
+
+                <div class="pbn-results">
+
+                    <h2>🃏 Zaimportowane rozdania</h2>
+
+                    <div class="tournament-table-wrap">
+
+                        <table class="tournament-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Nr</th>
+                                    <th>Rozdaje</th>
+                                    <th>Założenia</th>
+                                    <th>Podgląd</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="pbn-lista">
+
+                                <tr>
+                                    <td colspan="4">
+                                        Nie zaimportowano jeszcze rozdań.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                    <div id="pbn-podglad" class="tournament-preview" hidden>
+
+                        <h2 id="pbn-podglad-tytul">Podgląd rozdania</h2>
+
+                        <p id="pbn-podglad-info"></p>
+
+                        <div class="deal-grid">
+
+                            <div class="hand north" id="pbn-hand-N"></div>
+
+                            <div class="hand west" id="pbn-hand-W"></div>
+
+                            <div class="deal-center" aria-hidden="true">
+                                <span>N</span>
+                                <span>W&nbsp;&nbsp;E</span>
+                                <span>S</span>
+                            </div>
+
+                            <div class="hand east" id="pbn-hand-E"></div>
+
+                            <div class="hand south" id="pbn-hand-S"></div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+
+            <div>
+                <strong>MaxBridge ♠</strong>
+            </div>
+
+            <div class="footer-copyright">
+                <img src="favicon.ico" alt="" class="footer-logo">
+                <span>© MaxBridge</span>
+            </div>
+
+            <div>
+                ♠ ♥ ♦ ♣
+                <a href="kontakt.html">Kontakt</a>
+            </div>
+
+        </div>
+    </footer>
+    <div id="wydruk-pbn"></div>
+    <script src="import-pbn.js"></script>
+</body>
+
+</html>
