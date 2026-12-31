@@ -428,12 +428,6 @@ textarea {
     gap: 10px;
 }
 
-.footer-copyright .footer-logo {
-    width: 28px;
-    height: 28px;
-    object-fit: contain;
-    flex-shrink: 0;
-}
 
 /* =====================================
    MAXBRIDGE LAB
@@ -666,37 +660,37 @@ textarea {
 
 .deal-info {
     display: grid;
-    * grid-template-columns: repeat(*, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
-    * margin-bottom: 30px;
+    margin-bottom: 30px;
 }
 
-.deal-i*fo-item {
-    background: linear-g*adient(145deg, #123f32, #082b23);
-    * border: 1px solid #d4af37;
-    *order-radius: 14px;
-    padding: 1*px;
+.deal-info-item {
+    background: linear-gradient(145deg, #123f32, #082b23);
+    border: 1px solid #d4af37;
+    border-radius: 14px;
+    padding: 18px;
     text-align: center;
-    co*or: #ffffff;
+    color: #ffffff;
 }
 
-.deal-info-item sp*n {
+.deal-info-item span {
     display: block;
-    font-s*ze: 0.85rem;
+    font-size: 0.85rem;
     opacity: 0.75;
-    * margin-bottom: 8px;
+    margin-bottom: 8px;
 }
 
-.deal-info*item strong {
+.deal-info-item strong {
     display: block;
-    * color: #f1d477;
-    font-size: *.15rem;
+    color: #f1d477;
+    font-size: 1.15rem;
 }
 
-@media (max-width: 600p*) {
+@media (max-width: 600px) {
     .deal-info {
-        grid-*emplate-columns: 1fr;
-        gap: *12px;
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 }
 
@@ -739,25 +733,25 @@ textarea {
         margin: 15mm;
     }
 
-    body {
+    body:not(.page-zestawy) {
         background: white !important;
         color: black !important;
         margin: 0;
         font-size: 12pt;
     }
 
-    header,
-    footer,
-    .page-title,
-    .generator-controls,
-    .deal-note {
+    body:not(.page-zestawy) > header,
+    body:not(.page-zestawy) > footer,
+    body:not(.page-zestawy) > .page-title,
+    body:not(.page-zestawy) .generator-controls,
+    body:not(.page-zestawy) .deal-note {
         display: none !important;
     }
 
-    main,
-    main section,
-    .lab-section,
-    .wrap {
+    body:not(.page-zestawy) main,
+    body:not(.page-zestawy) main section,
+    body:not(.page-zestawy) .lab-section,
+    body:not(.page-zestawy) .wrap {
         display: block !important;
         width: 100% !important;
         max-width: none !important;
@@ -767,14 +761,14 @@ textarea {
         box-shadow: none !important;
     }
 
-    .deal-info {
+    body:not(.page-zestawy) .deal-info {
         display: grid !important;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8mm;
         margin-bottom: 15mm;
     }
 
-    .deal-info-item {
+    body:not(.page-zestawy) .deal-info-item {
         background: white !important;
         color: black !important;
         border: 1px solid #777;
@@ -782,13 +776,13 @@ textarea {
         padding: 10px;
     }
 
-    .deal-info-item span,
-    .deal-info-item strong {
+    body:not(.page-zestawy) .deal-info-item span,
+    body:not(.page-zestawy) .deal-info-item strong {
         color: black !important;
         opacity: 1 !important;
     }
 
-    .deal-grid {
+    body:not(.page-zestawy) .deal-grid {
         display: grid !important;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         grid-template-areas:
@@ -801,7 +795,7 @@ textarea {
         page-break-inside: avoid;
     }
 
-    .hand {
+    body:not(.page-zestawy) .hand {
         background: white !important;
         color: black !important;
         border: 1px solid #777;
@@ -811,27 +805,27 @@ textarea {
         page-break-inside: avoid;
     }
 
-    .hand h3 {
+    body:not(.page-zestawy) .hand h3 {
         color: black !important;
         font-size: 11pt;
     }
 
-    .suit-row {
+    body:not(.page-zestawy) .suit-row {
         font-size: 10pt;
         gap: 5px;
         white-space: nowrap;
     }
 
-    .suit-symbol {
+    body:not(.page-zestawy) .suit-symbol {
         font-size: 12pt;
         min-width: 16px;
     }
 
-    .red-suit {
+    body:not(.page-zestawy) .red-suit {
         color: #c62828 !important;
     }
 
-    .deal-center {
+    body:not(.page-zestawy) .deal-center {
         display: flex !important;
         color: black !important;
         font-size: 12pt;
@@ -860,24 +854,32 @@ textarea {
 }
 
 .tournament-form {
+    align-items: end;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
 }
 
 .tournament-field {
+    justify-content: flex-end;
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
 .tournament-field label {
+    display: flex;
+    align-items: center;
+    min-height: 22px;
     font-weight: 600;
 }
 
 .tournament-field input,
 .tournament-field select {
-    padding: 13px;
+    height: 52px;
+    min-height: 52px;
+    padding: 0 16px;
+    line-height: normal;
     border-radius: 10px;
     border: 1px solid #d4af37;
     background: white;
@@ -888,6 +890,7 @@ textarea {
 }
 
 .tournament-actions {
+    align-items: center;
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
@@ -895,6 +898,11 @@ textarea {
 }
 
 .tournament-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
     padding: 13px 20px;
     background: #d4af37;
     color: #082b23;
@@ -983,47 +991,6 @@ textarea {
     }
 }
 
-/* =====================================
-   MAXBRIDGE LAB - WYROWNANIE PANELU
-   ===================================== */
-
-.tournament-form {
-    align-items: end;
-}
-
-.tournament-field {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-}
-
-.tournament-field input,
-.tournament-field select {
-    height: 52px;
-    min-height: 52px;
-    padding: 0 16px;
-    box-sizing: border-box;
-    line-height: normal;
-}
-
-.tournament-field label {
-    min-height: 22px;
-    display: flex;
-    align-items: center;
-}
-
-.tournament-actions {
-    align-items: center;
-}
-
-.tournament-actions button {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
 /* Podgląd rozdania turniejowego */
 
 .tournament-preview {
@@ -1082,104 +1049,104 @@ textarea {
     .page-zestawy>footer {
         display: none !important;
     }
-}
 
-body {
-    margin: 0 !important;
-    background: white !important;
-    color: black !important;
-}
 
-#wydruk-zestawu {
-    display: block !important;
-}
+    body.page-zestawy {
+        margin: 0 !important;
+        background: white !important;
+        color: black !important;
+    }
 
-.print-board {
-    break-after: page;
-    page-break-after: always;
-    break-inside: avoid;
-    page-break-inside: avoid;
-    color: black;
-}
+    .page-zestawy #wydruk-zestawu {
+        display: block !important;
+    }
 
-.print-board:last-child {
-    break-after: auto;
-    page-break-after: auto;
-}
+    .page-zestawy .print-board {
+        break-after: page;
+        page-break-after: always;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        color: black;
+    }
 
-.print-board h1 {
-    text-align: center;
-    font-size: 18pt;
-    color: black;
-    margin-bottom: 12mm;
-}
+    .page-zestawy .print-board:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
 
-.print-board>p {
-    text-align: center;
-    font-size: 12pt;
-    margin-bottom: 15mm;
-}
+    .page-zestawy .print-board h1 {
+        text-align: center;
+        font-size: 18pt;
+        color: black;
+        margin-bottom: 12mm;
+    }
 
-.print-deal-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-areas:
-        ". north ."
-        "west center east"
-        ". south .";
-    gap: 5mm;
-    align-items: center;
-}
+    .page-zestawy .print-board>p {
+        text-align: center;
+        font-size: 12pt;
+        margin-bottom: 15mm;
+    }
 
-.print-N {
-    grid-area: north;
-}
+    .page-zestawy .print-deal-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas:
+            ". north ."
+            "west center east"
+            ". south .";
+        gap: 5mm;
+        align-items: center;
+    }
 
-.print-W {
-    grid-area: west;
-}
+    .page-zestawy .print-N {
+        grid-area: north;
+    }
 
-.print-E {
-    grid-area: east;
-}
+    .page-zestawy .print-W {
+        grid-area: west;
+    }
 
-.print-S {
-    grid-area: south;
-}
+    .page-zestawy .print-E {
+        grid-area: east;
+    }
 
-.print-hand {
-    border: 1px solid #777;
-    border-radius: 6px;
-    padding: 4mm;
-    min-width: 0;
-    break-inside: avoid;
-    background: white;
-}
+    .page-zestawy .print-S {
+        grid-area: south;
+    }
 
-.print-hand h2 {
-    font-size: 11pt;
-    text-align: center;
-    color: black;
-    margin: 0 0 4mm;
-}
+    .page-zestawy .print-hand {
+        border: 1px solid #777;
+        border-radius: 6px;
+        padding: 4mm;
+        min-width: 0;
+        break-inside: avoid;
+        background: white;
+    }
 
-.print-hand p {
-    font-size: 9pt;
-    margin: 2mm 0;
-    white-space: nowrap;
-    color: black;
-}
+    .page-zestawy .print-hand h2 {
+        font-size: 11pt;
+        text-align: center;
+        color: black;
+        margin: 0 0 4mm;
+    }
 
-.print-hand .print-red {
-    color: #b71c1c;
-}
+    .page-zestawy .print-hand p {
+        font-size: 9pt;
+        margin: 2mm 0;
+        white-space: nowrap;
+        color: black;
+    }
 
-.print-center {
-    grid-area: center;
-    text-align: center;
-    font-size: 10pt;
-    color: black;
-}
+    .page-zestawy .print-hand .print-red {
+        color: #b71c1c;
+    }
+
+    .page-zestawy .print-center {
+        grid-area: center;
+        text-align: center;
+        font-size: 10pt;
+        color: black;
+    }
 }
 
 /* Przyciski narzędzi MaxBridge LAB */
