@@ -1,23 +1,23 @@
 [
     {
         "id": 1,
+        "tytul": "Praca biura 31.12.2026",
+        "opis": "Aktualność ze strony PZBS.",
+        "data": "środa, 30 grudnia 2026 21:02",
+        "link": "https://www.pzbs.pl/nowosci/10103-praca-biura-31122026"
+    },
+    {
+        "id": 2,
         "tytul": "Regulamin Rozgrywek Kadry Mikstowej 2027",
         "opis": "Aktualność ze strony PZBS.",
         "data": "poniedziałek, 28 grudnia 2026 12:31",
         "link": "https://www.pzbs.pl/nowosci/10099-regulamin-rozgrywek-kadry-mikstowej-2027"
     },
     {
-        "id": 2,
+        "id": 3,
         "tytul": "Stypendia „Oja\" Nowaka 2027",
         "opis": "Aktualność ze strony PZBS.",
         "data": "czwartek, 24 grudnia 2026 15:30",
         "link": "https://www.pzbs.pl/nowosci/10097-stypendia-ojaq-nowaka-2027"
-    },
-    {
-        "id": 3,
-        "tytul": "odszedł Bogusław Pawszak",
-        "opis": "Aktualność ze strony PZBS.",
-        "data": "środa, 23 grudnia 2026 12:05",
-        "link": "https://www.pzbs.pl/nowosci/10096-2026-12-23-12-18-08"
     }
 ]
