@@ -1306,3 +1306,501 @@ textarea {
         color: #b71c1c;
     }
 }
+
+/* =====================================
+   MAXBRIDGE LAB - GENERATOR WARUNKOWY
+   ===================================== */
+
+.conditional-panel {
+    background: linear-gradient(145deg, #123f32, #082b23);
+    border: 1px solid #d4af37;
+    border-radius: 20px;
+    padding: 35px;
+    color: white;
+    margin-bottom: 35px;
+}
+
+.conditional-panel h2,
+.conditional-panel h3 {
+    color: #f1d477;
+}
+
+.conditional-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.conditional-suits {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.conditional-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.conditional-field label {
+    font-weight: 600;
+}
+
+.conditional-field input,
+.conditional-field select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    background: white;
+    color: #082b23;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.conditional-help {
+    color: #e1ece6;
+    margin-bottom: 20px;
+}
+
+.conditional-actions {
+    margin-top: 30px;
+}
+
+.conditional-actions button {
+    padding: 14px 24px;
+    background: #d4af37;
+    color: #082b23;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.conditional-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#warunkowe-status {
+    margin-top: 18px;
+}
+
+.conditional-result {
+    background: #f7f5ec;
+    border: 1px solid #d4af37;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.conditional-result[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+
+    .conditional-grid,
+    .conditional-suits {
+        grid-template-columns: 1fr;
+    }
+
+    .conditional-panel,
+    .conditional-result {
+        padding: 20px;
+    }
+}
+
+/* =====================================
+   MAXBRIDGE LAB - WYROWNANIE FORMULARZA
+   ===================================== */
+
+.conditional-grid {
+    align-items: end;
+}
+
+.conditional-field {
+    justify-content: flex-end;
+}
+
+.conditional-field label {
+    display: flex;
+    align-items: center;
+    min-height: 22px;
+}
+
+.conditional-field input,
+.conditional-field select {
+    height: 52px;
+    min-height: 52px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    line-height: normal;
+    margin-top: 0;
+}
+
+/* =====================================
+   MAXBRIDGE LAB - DWIE RECE I LINIA
+   ===================================== */
+
+.conditional-three-panels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.conditional-subpanel {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 16px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.conditional-subpanel h3 {
+    color: #f1d477;
+    margin-bottom: 22px;
+}
+
+.conditional-subpanel h4 {
+    color: #ffffff;
+    font-size: 0.95rem;
+    margin: 18px 0 10px;
+}
+
+.conditional-line {
+    border: 2px solid #d4af37;
+}
+
+.range-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+}
+
+.range-row input {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    margin: 0;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #d4af37;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.range-row span {
+    color: #e1ece6;
+    font-size: 0.85rem;
+}
+
+.conditional-suit-row {
+    margin-bottom: 14px;
+}
+
+.conditional-suit-row label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+@media (max-width: 950px) {
+    .conditional-three-panels {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   MAXBRIDGE LAB - ZESTAWY WARUNKOWE
+   ===================================== */
+
+.conditional-batch {
+    margin-top: 30px;
+}
+
+.conditional-batch>.conditional-field {
+    max-width: 220px;
+}
+
+.conditional-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.conditional-actions button {
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.conditional-actions button:hover:not(:disabled) {
+    background: #f1d477;
+}
+
+@media (max-width: 700px) {
+    .conditional-batch>.conditional-field {
+        max-width: none;
+    }
+
+    .conditional-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .conditional-actions button {
+        width: 100%;
+    }
+}
+
+.conditional-batch {
+    margin-top: 30px;
+}
+
+.conditional-batch>.conditional-field {
+    max-width: 220px;
+}
+
+.conditional-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.conditional-actions button {
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 700px) {
+    .conditional-batch>.conditional-field {
+        max-width: none;
+    }
+
+    .conditional-actions {
+        flex-direction: column;
+    }
+
+    .conditional-actions button {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   MAXBRIDGE LAB - WYBOR ROZDANIA
+   ===================================== */
+
+.conditional-preview-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.conditional-preview-controls label {
+    font-weight: 600;
+}
+
+.conditional-preview-controls select {
+    padding: 10px 15px;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    background: white;
+    color: #082b23;
+    font-size: 1rem;
+}
+
+#licznik-warunkowych {
+    color: #62756f;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .conditional-preview-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .conditional-preview-controls select {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   MAXBRIDGE LAB – DRUK ROZDAŃ WARUNKOWYCH
+   ===================================== */
+
+/* Ukrycie wydruku podczas normalnej pracy */
+body.page-generator-warunkowy #wydruk-warunkowe {
+    display: none;
+}
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    /* Ukrywamy zwykłą zawartość strony */
+    body.page-generator-warunkowy>* {
+        display: none !important;
+    }
+
+    /* Pokazujemy wyłącznie przygotowane rozdania */
+    body.page-generator-warunkowy #wydruk-warunkowe {
+        display: block !important;
+    }
+
+    body.page-generator-warunkowy .druk-rozdanie {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 260mm;
+        padding: 10mm;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    body.page-generator-warunkowy .druk-rozdanie:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    body.page-generator-warunkowy .druk-rozdanie h2 {
+        text-align: center;
+        margin-bottom: 5mm;
+    }
+
+    body.page-generator-warunkowy .druk-rozdanie>p {
+        text-align: center;
+        margin-bottom: 12mm;
+    }
+
+    /* Układ czterech rąk wokół stołu */
+    body.page-generator-warunkowy .druk-stol {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-areas:
+            ". north ."
+            "west . east"
+            ". south .";
+        gap: 8mm;
+        align-items: start;
+    }
+
+    body.page-generator-warunkowy .druk-n {
+        grid-area: north;
+    }
+
+    body.page-generator-warunkowy .druk-w {
+        grid-area: west;
+    }
+
+    body.page-generator-warunkowy .druk-e {
+        grid-area: east;
+    }
+
+    body.page-generator-warunkowy .druk-s {
+        grid-area: south;
+    }
+
+    body.page-generator-warunkowy .druk-reka {
+        font-size: 12pt;
+        white-space: nowrap;
+    }
+
+    body.page-generator-warunkowy .druk-reka h3 {
+        margin-bottom: 3mm;
+        font-size: 13pt;
+    }
+
+    body.page-generator-warunkowy .druk-reka .suit-row {
+        display: flex;
+        gap: 3mm;
+        margin-bottom: 1mm;
+    }
+
+    body.page-generator-warunkowy .druk-reka .red-suit {
+        color: #c00000 !important;
+    }
+}
+
+/* POPRAWKA DRUKOWANIA GENERATORA WARUNKOWEGO */
+
+@media print {
+
+    body.page-generator-warunkowy>header,
+    body.page-generator-warunkowy>.page-title,
+    body.page-generator-warunkowy>main,
+    body.page-generator-warunkowy>footer {
+        display: none !important;
+    }
+
+    body.page-generator-warunkowy #wydruk-warunkowe {
+        display: block !important;
+        visibility: visible !important;
+        position: static !important;
+        width: 100% !important;
+    }
+
+    body.page-generator-warunkowy {
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}
+
+/* MAXBRIDGE LAB - STRONA WARUNKÓW WYDRUKU */
+
+@media print {
+
+    body.page-generator-warunkowy .druk-warunki {
+        padding: 15mm;
+        font-family: Arial, sans-serif;
+        color: #222;
+    }
+
+    body.page-generator-warunkowy .druk-warunki h2 {
+        font-size: 20pt;
+        text-align: center;
+        color: #174b3a;
+        margin-bottom: 15mm;
+    }
+
+    body.page-generator-warunkowy .druk-warunki>h3 {
+        font-size: 14pt;
+        text-align: center;
+        margin-bottom: 12mm;
+    }
+
+    body.page-generator-warunkowy .druk-warunki-grupa {
+        border: 1px solid #aaa;
+        border-radius: 8px;
+        padding: 8mm;
+        margin-bottom: 8mm;
+        break-inside: avoid;
+    }
+
+    body.page-generator-warunkowy .druk-warunki-grupa h3 {
+        font-size: 14pt;
+        margin: 0 0 4mm;
+        color: #174b3a;
+    }
+
+    body.page-generator-warunkowy .druk-warunki-grupa p {
+        font-size: 12pt;
+        margin: 3mm 0;
+        line-height: 1.5;
+    }
+}
