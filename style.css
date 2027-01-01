@@ -1804,3 +1804,83 @@ body.page-generator-warunkowy #wydruk-warunkowe {
         line-height: 1.5;
     }
 }
+
+/* =====================================
+   MAXBRIDGE LAB - KALKULATOR ZAPISÓW
+   ===================================== */
+
+#formularz-zapisu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+#formularz-zapisu .conditional-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#formularz-zapisu label {
+    font-weight: 600;
+    color: #174b3a;
+}
+
+#formularz-zapisu select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d7b45b;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 16px;
+}
+
+#formularz-zapisu .conditional-actions {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+}
+
+#oblicz-zapis {
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#wynik-zapisu {
+    margin-top: 30px;
+    padding: 28px;
+    border: 2px solid #d7b45b;
+    border-radius: 14px;
+    background: #f8fbf9;
+}
+
+#wynik-zapisu[hidden] {
+    display: none !important;
+}
+
+#wynik-punktowy {
+    padding: 20px;
+    text-align: center;
+    font-size: 28px;
+    color: #174b3a;
+    background: #e5f1ea;
+    border-radius: 10px;
+}
+
+#szczegoly-zapisu {
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+/* Telefony */
+@media (max-width: 650px) {
+    #formularz-zapisu {
+        grid-template-columns: 1fr;
+    }
+
+    #wynik-punktowy {
+        font-size: 21px;
+    }
+}

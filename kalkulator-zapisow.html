@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kalkulator zapisów | MaxBridge LAB</title>
+
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="kalkulator-zapisow.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="bar">
+            <a class="brand" href="index.html">
+                Max<span>Bridge ♠</span>
+            </a>
+
+            <nav aria-label="Menu główne">
+                <a href="index.html">Start</a>
+                <a href="lab.html">MaxBridge LAB</a>
+                <a href="generator.html">Generator rozdań</a>
+                <a href="zestawy.html">Zestawy turniejowe</a>
+                <a href="import-pbn.html">Import PBN</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-title">
+        <div class="wrap">
+            <div class="eyebrow">♠ ♥ ♦ ♣ MAXBRIDGE LAB</div>
+
+            <h1>Kalkulator zapisów brydżowych</h1>
+
+            <p>
+                Oblicz zapis za kontrakt brydżowy,
+                uwzględniając założenia, kontry i liczbę lew.
+            </p>
+        </div>
+    </section>
+
+    <main>
+        <section class="lab-section">
+            <div class="wrap">
+
+                <div class="conditional-panel">
+
+                    <h2>🧮 Parametry kontraktu</h2>
+
+                    <form id="formularz-zapisu">
+
+                        <div class="conditional-field">
+                            <label for="poziom">Wysokość kontraktu</label>
+
+                            <select id="poziom">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                            </select>
+                        </div>
+
+                        <div class="conditional-field">
+                            <label for="kolor">Miano kontraktu</label>
+
+                            <select id="kolor">
+                                <option value="C">♣ Trefl</option>
+                                <option value="D">♦ Karo</option>
+                                <option value="H">♥ Kier</option>
+                                <option value="S">♠ Pik</option>
+                                <option value="NT">BA – Bez atu</option>
+                            </select>
+                        </div>
+
+                        <div class="conditional-field">
+                            <label for="kontra">Kontra</label>
+
+                            <select id="kontra">
+                                <option value="1">Bez kontry</option>
+                                <option value="2">Kontra</option>
+                                <option value="4">Rekontra</option>
+                            </select>
+                        </div>
+
+                        <div class="conditional-field">
+                            <label for="rozgrywajacy">Rozgrywający</label>
+
+                            <select id="rozgrywajacy">
+                                <option value="N">N – Północ</option>
+                                <option value="E">E – Wschód</option>
+                                <option value="S">S – Południe</option>
+                                <option value="W">W – Zachód</option>
+                            </select>
+                        </div>
+
+                        <div class="conditional-field">
+                            <label for="zalozenia">Założenia</label>
+
+                            <select id="zalozenia">
+                                <option value="none">Obie przed partią</option>
+                                <option value="ns">NS po partii</option>
+                                <option value="ew">EW po partii</option>
+                                <option value="both">Obie po partii</option>
+                            </select>
+                        </div>
+
+                        <div class="conditional-field">
+                            <label for="lewy">Liczba wziętych lew</label>
+
+                            <select id="lewy">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                            </select>
+                        </div>
+
+                        <div class="conditional-actions">
+                            <button type="submit" id="oblicz-zapis">
+                                Oblicz zapis
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div id="wynik-zapisu" class="conditional-result" role="status" aria-live="polite" hidden>
+
+                    <h2>📊 Wynik kontraktu</h2>
+
+                    <p id="opis-kontraktu"></p>
+
+                    <h3 id="wynik-punktowy"></h3>
+
+                    <div id="szczegoly-zapisu"></div>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div><strong>MaxBridge ♠</strong></div>
+            <div>MaxBridge LAB</div>
+            <div>
+                <a href="lab.html">Powrót do LAB</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
