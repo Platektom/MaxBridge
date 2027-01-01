@@ -1884,3 +1884,86 @@ body.page-generator-warunkowy #wydruk-warunkowe {
         font-size: 21px;
     }
 }
+
+/* =====================================
+   MAXBRIDGE LAB - KALKULATOR IMP
+   ===================================== */
+
+#formularz-imp {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+#formularz-imp .conditional-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#formularz-imp label {
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+#formularz-imp input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #d7b45b;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 16px;
+}
+
+#formularz-imp .conditional-actions {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+}
+
+#oblicz-imp {
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#wynik-imp {
+    margin-top: 30px;
+    padding: 28px;
+    border: 2px solid #d7b45b;
+    border-radius: 14px;
+    background: #f8fbf9;
+}
+
+#wynik-imp[hidden] {
+    display: none !important;
+}
+
+#liczba-imp {
+    padding: 20px;
+    text-align: center;
+    font-size: 30px;
+    color: #174b3a;
+    background: #e5f1ea;
+    border-radius: 10px;
+}
+
+#roznica-punktow,
+#opis-imp {
+    text-align: center;
+    font-size: 17px;
+}
+
+/* Telefony */
+@media (max-width: 650px) {
+    #formularz-imp {
+        grid-template-columns: 1fr;
+    }
+
+    #liczba-imp {
+        font-size: 24px;
+    }
+}
