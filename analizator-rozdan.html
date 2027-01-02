@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analizator rozdań | MaxBridge LAB</title>
+
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="analizator-rozdan.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="bar">
+            <a class="brand" href="index.html">
+                Max<span>Bridge ♠</span>
+            </a>
+
+            <nav aria-label="Menu główne">
+                <a href="index.html">Start</a>
+                <a href="lab.html">MaxBridge LAB</a>
+                <a href="generator.html">Generator rozdań</a>
+                <a href="zestawy.html">Zestawy turniejowe</a>
+                <a href="import-pbn.html">Import PBN</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-title">
+        <div class="wrap">
+            <div class="eyebrow">♠ ♥ ♦ ♣ MAXBRIDGE LAB</div>
+            <h1>Analizator rozdań</h1>
+            <p>
+                Wprowadź karty jednej ręki i sprawdź
+                jej siłę oraz układ kolorów.
+            </p>
+        </div>
+    </section>
+
+    <main>
+        <section class="lab-section">
+            <div class="wrap">
+                <!-- WYBÓR TRYBU ANALIZY -->
+
+                <div class="conditional-panel">
+                    <h2>Tryb analizy</h2>
+
+                    <div class="conditional-field">
+                        <label for="tryb-analizy">Wybierz rodzaj analizy</label>
+
+                        <select id="tryb-analizy">
+                            <option value="reka">Analiza jednej ręki</option>
+                            <option value="rozdanie">Analiza całego rozdania</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="conditional-panel" id="panel-jedna-reka">
+                    <h2>🃏 Analiza ręki brydżowej</h2>
+                    <p>
+                        Wprowadź karty jednej ręki.
+                        Możesz używać oznaczeń A, K, D/Q, W/J oraz 10/T.
+                        Karty wpisuj bez spacji.
+                    </p>
+                    <form id="formularz-analizy">
+
+                        <div class="conditional-field">
+                            <label for="reka-piki">♠ Piki</label>
+                            <input type="text" id="reka-piki" autocomplete="off>
+                        </div>
+
+                        <div class=" conditional-field">
+                            <label for="reka-kiery">♥ Kiery</label>
+                            <input type="text" id="reka-kiery" autocomplete="off">
+                        </div>
+
+                        <div class="conditional-field">
+                            <label for="reka-kara">♦ Kara</label>
+                            <input type="text" id="reka-kara" autocomplete="off">
+                        </div>
+
+                        <div class="conditional-field">
+                            <label for="reka-trefle">♣ Trefle</label>
+                            <input type="text" id="reka-trefle" autocomplete="off">
+                        </div>
+
+                        <div class="conditional-actions">
+                            <button type="submit" id="analizuj-reke">
+                                Analizuj rękę
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <p id="analiza-status" role="status"></p>
+                </div>
+
+                <div id="wynik-analizy" class="conditional-result" aria-live="polite" hidden>
+                    <h2>📊 Wynik analizy</h2>
+
+                    <h3 id="analiza-pc"></h3>
+                    <p id="analiza-uklad"></p>
+                    <p id="analiza-charakter"></p>
+                    <div id="analiza-szczegoly"></div>
+                </div>
+
+            </div>
+        </section>
+        <!-- ANALIZA CAŁEGO ROZDANIA -->
+
+        <section id="panel-cale-rozdanie" class="lab-section" hidden>
+            <div class="wrap">
+
+                <div class="conditional-panel">
+
+                    <h2>🃏 Analiza całego rozdania</h2>
+
+                    <p>
+                        Wprowadź karty wszystkich czterech rąk.
+                        Możesz używać oznaczeń A, K, D/Q, W/J oraz 10/T.
+                        Karty wpisuj bez spacji.
+                    </p>
+
+                    <form id="formularz-rozdania">
+                        <!-- IMPORT PBN -->
+
+                        <div class="conditional-field">
+                            <label for="plik-pbn-analiza">
+                                📂 Wczytaj rozdania z pliku PBN
+                            </label>
+
+                            <input type="file" id="plik-pbn-analiza" accept=".pbn">
+                        </div>
+
+                        <div class="conditional-field" id="wybor-rozdania-pbn-panel" hidden>
+                            <label for="wybor-rozdania-pbn">
+                                Wybierz rozdanie z pliku
+                            </label>
+
+                            <select id="wybor-rozdania-pbn"></select>
+                        </div>
+                        <div id="pola-rozdania"></div>
+
+                        <div class="conditional-actions">
+
+                            <button type="button" id="losuj-rozdanie">
+                                🎲 Wylosuj rozdanie
+                            </button>
+
+                            <button type="submit">
+                                📊 Analizuj rozdanie
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p id="rozdanie-status" role="status"></p>
+
+                </div>
+
+                <div id="wynik-rozdania" class="conditional-result" hidden>
+                    <h2>📊 Analiza rozdania</h2>
+
+                    <div id="rozdanie-rece">
+
+                        <div class="deal-grid">
+
+                            <div class="hand north" id="analiza-N"></div>
+
+                            <div class="hand west" id="analiza-W"></div>
+
+                            <div class="deal-center" aria-hidden="true">
+                                <span>N</span>
+                                <span>W&nbsp;&nbsp;E</span>
+                                <span>S</span>
+                            </div>
+
+                            <div class="hand east" id="analiza-E"></div>
+
+                            <div class="hand south" id="analiza-S"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div id="rozdanie-bilans"></div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div><strong>MaxBridge ♠</strong></div>
+            <div>MaxBridge LAB</div>
+            <div>
+                <a href="lab.html">Powrót do LAB</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
